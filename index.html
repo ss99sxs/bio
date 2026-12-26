@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Said Bobomurodov — Academic & Engineering Profile</title>
+  <title>Said Bobomurodov — Portfolio</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0a0a0a;
-      --surface: #141414;
-      --border: #262626;
-      --text: #f5f5f5;
-      --muted: #8a8a8a;
-      --accent: #ff5a1f;
+      --bg: #000000;
+      --card: #0a0c10;
+      --border: #171c26;
+      --text: #e2e8f0;
+      --muted: #718096;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
     }
 
     * {
@@ -25,341 +26,574 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Inter', sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      padding: 20px 16px 40px;
       line-height: 1.5;
-      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 48px;
+    }
+
+    /* Fullscreen Hero with Photo */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .hero-img {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      z-index: 1;
+    }
+
+    /* Smooth fade into black background */
+    .hero-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.1) 0%,
+        rgba(0, 0, 0, 0.0) 40%,
+        rgba(0, 0, 0, 0.78) 76%,
+        #000000 100%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      padding: 0 20px 30px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .badge {
+      display: inline-block;
+      color: var(--accent);
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #f8fafc;
+      line-height: 1.12;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 8px;
+      font-weight: 400;
+    }
+
+    .scroll-hint {
+      margin-top: 20px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.35; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(4px); }
     }
 
     .container {
       max-width: 440px;
       margin: 0 auto;
+      padding: 0 18px;
     }
 
-    .hero {
-      padding: 16px 0 22px;
-      border-bottom: 1px solid var(--border);
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #000;
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Section Headings */
+    .section {
+      margin-top: 34px;
+    }
+
+    .section-label {
       font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: 30px;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      text-transform: uppercase;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 8px;
-      font-weight: 500;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 6px;
-      margin: 18px 0;
-      background: var(--surface);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .tab-btn {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 13px;
       font-weight: 700;
-      padding: 10px 6px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--text);
-      color: #000;
-    }
-
-    .tab-content {
-      display: none;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .stat-box.highlight {
-      border-color: var(--accent);
-      grid-column: span 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .stat-value {
-      font-size: 24px;
-      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--accent);
-      line-height: 1.1;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .stat-label {
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      margin-top: 4px;
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.35), transparent);
     }
 
+    /* Cards */
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
       margin-bottom: 12px;
+      transition: border-color 0.25s ease;
     }
 
-    .card-header {
+    .card-top {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #0d121a;
+      border: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .logo-box svg {
+      width: 20px;
+      height: 20px;
     }
 
     .card-title {
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 700;
+      color: #f1f5f9;
       letter-spacing: -0.01em;
     }
 
-    .card-tag {
-      font-size: 10px;
+    .card-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .score-pill {
+      font-size: 14px;
       font-weight: 800;
       color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      border: 1px solid var(--accent);
-      padding: 2px 6px;
-      border-radius: 4px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
     }
 
     .card-text {
       font-size: 13px;
-      color: var(--muted);
+      color: #94a3b8;
     }
 
+    /* Breakdown Grid */
+    .breakdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .breakdown.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mini-stat {
+      background: #05070a;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .mini-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .mini-key {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    /* Community List */
+    .org-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .org-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .org-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .org-role {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* Language chips */
     .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
     }
 
     .chip {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 500;
       padding: 6px 12px;
-      border-radius: 6px;
-      background: #1f1f1f;
+      border-radius: 8px;
+      background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
     }
 
+    .chip span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* CTA */
     .cta-btn {
       width: 100%;
-      margin-top: 14px;
+      margin-top: 28px;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .cta-btn:active {
       background: var(--accent);
       color: #000;
-      border: none;
-      padding: 14px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 11px;
+      color: #475569;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero">
+
+  <!-- FULLSCREEN HERO WITH PHOTO -->
+  <header class="hero">
+    <img class="hero-img" src="avatar.jpg" alt="Said Bobomurodov" />
+    <div class="hero-fade"></div>
+    <div class="hero-content">
       <div class="badge">Tashkent, UZ • Class of 2027</div>
-      <h1>Said<br>Bobomurodov</h1>
+      <h1>Said <span>Bobomurodov</span></h1>
       <p class="subtitle">Prospective Engineering Student • Global Applicant</p>
-    </header>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="overview">Overview</button>
-      <button class="tab-btn" data-tab="scores">Scores</button>
-      <button class="tab-btn" data-tab="honors">Honors</button>
+      <div class="scroll-hint">Scroll ↓</div>
     </div>
+  </header>
 
-    <section id="overview" class="tab-content active">
-      <div class="stats-grid">
-        <div class="stat-box highlight">
-          <div>
-            <div class="stat-label" style="margin-top:0; color:#f5f5f5;">NASA Space Apps Challenge</div>
-            <div class="card-text">Global Hackathon Winner</div>
+  <div class="container">
+
+    <!-- BIO -->
+    <section class="section reveal">
+      <div class="section-label">Bio</div>
+      <div class="card">
+        <p class="card-text">
+          11th-grade student from Tashkent focused on STEM, engineering, and international competitions. Combining strong analytical foundations in mathematics and physics with youth leadership, space-tech hackathons, and digital design.
+        </p>
+      </div>
+    </section>
+
+    <!-- MAJOR HONOR -->
+    <section class="section reveal">
+      <div class="section-label">Major Honor</div>
+      <div class="card" style="border-color: rgba(56,189,248,0.35);">
+        <div class="card-top">
+          <div class="brand">
+            <div class="logo-box" title="NASA">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3.5 14.5C7 9.5 17 7.5 21 9.5"/>
+                <path d="M12 5L14.5 17L9 13"/>
+              </svg>
+            </div>
+            <div>
+              <div class="card-title">NASA Space Apps Challenge</div>
+              <div class="card-sub">International Space Hackathon</div>
+            </div>
           </div>
-          <div class="stat-value" style="font-size:18px;">WINNER</div>
+          <div class="score-pill">WINNER</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-value">7.5</div>
-          <div class="stat-label">IELTS Academic</div>
+        <p class="card-text">Awarded winner status in the global NASA Space Apps Challenge for solving real-world space and engineering problems.</p>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES & SCORES -->
+    <section class="section reveal">
+      <div class="section-label">Certificates & Scores</div>
+
+      <!-- IELTS -->
+      <div class="card">
+        <div class="card-top">
+          <div class="brand">
+            <div class="logo-box" style="font-size:8px;font-weight:800;letter-spacing:-0.02em;">IELTS</div>
+            <div>
+              <div class="card-title">IELTS Academic</div>
+              <div class="card-sub">English Proficiency • C1</div>
+            </div>
+          </div>
+          <div class="score-pill">7.5</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-value">1210</div>
-          <div class="stat-label">Digital SAT</div>
+        <div class="breakdown">
+          <div class="mini-stat">
+            <div class="mini-val">8.5</div>
+            <div class="mini-key">L</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-val">7.5</div>
+            <div class="mini-key">R</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-val">7.0</div>
+            <div class="mini-key">W</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-val">7.0</div>
+            <div class="mini-key">S</div>
+          </div>
         </div>
       </div>
 
+      <!-- SAT -->
       <div class="card">
-        <div class="card-header">
-          <span class="card-title">About Me</span>
-          <span class="card-tag">Bio</span>
+        <div class="card-top">
+          <div class="brand">
+            <div class="logo-box" style="font-size:9px;font-weight:800;">SAT</div>
+            <div>
+              <div class="card-title">Digital SAT</div>
+              <div class="card-sub">College Board</div>
+            </div>
+          </div>
+          <div class="score-pill">1210</div>
         </div>
-        <p class="card-text">
-          11th-grade student from Tashkent focused on STEM, engineering, and international competitions. Preparing for undergraduate engineering studies abroad, combining strong math & physics foundations with creative web and design projects.
-        </p>
+        <div class="breakdown cols-2">
+          <div class="mini-stat">
+            <div class="mini-val">650</div>
+            <div class="mini-key">Math</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-val">560</div>
+            <div class="mini-key">Reading & Writing</div>
+          </div>
+        </div>
       </div>
 
+      <!-- CSCA -->
       <div class="card">
-        <div class="card-header">
-          <span class="card-title">Languages</span>
-          <span class="card-tag">Proficiency</span>
+        <div class="card-top">
+          <div class="brand">
+            <div class="logo-box" style="font-size:8px;font-weight:800;">CSCA</div>
+            <div>
+              <div class="card-title">CSCA STEM Exams</div>
+              <div class="card-sub">Core Engineering Subjects</div>
+            </div>
+          </div>
         </div>
-        <div class="chips">
-          <span class="chip">English — C1 (IELTS 7.5)</span>
-          <span class="chip">Korean — B1</span>
-          <span class="chip">Russian — Fluent</span>
-          <span class="chip">Uzbek — Native</span>
+        <div class="breakdown cols-2">
+          <div class="mini-stat">
+            <div class="mini-val">95</div>
+            <div class="mini-key">Math</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-val">90</div>
+            <div class="mini-key">Physics</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOREAN -->
+      <div class="card">
+        <div class="card-top">
+          <div class="brand">
+            <div class="logo-box" style="font-size:10px;font-weight:800;">한</div>
+            <div>
+              <div class="card-title">Korean Language</div>
+              <div class="card-sub">TOPIK II — Level 3 equivalent</div>
+            </div>
+          </div>
+          <div class="score-pill">B1</div>
         </div>
       </div>
     </section>
 
-    <section id="scores" class="tab-content">
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-value">95</div>
-          <div class="stat-label">CSCA Math</div>
+    <!-- SOCIAL ACTIVITY -->
+    <section class="section reveal">
+      <div class="section-label">Community & Teams</div>
+      <div class="org-grid">
+        <div class="org-card">
+          <div class="logo-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M12 3l2.2 6.8H21l-5.5 4 2.1 6.7L12 16.5 6.4 20.5l2.1-6.7L3 9.8h6.8z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="org-name">Ziyo Forum</div>
+            <div class="org-role">Team Member</div>
+          </div>
         </div>
-        <div class="stat-box">
-          <div class="stat-value">90</div>
-          <div class="stat-label">CSCA Physics</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-value">7.5</div>
-          <div class="stat-label">IELTS Academic</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-value">1210</div>
-          <div class="stat-label">Digital SAT</div>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">Standardized Testing</span>
-          <span class="card-tag">2026</span>
+        <div class="org-card">
+          <div class="logo-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M4.5 16.5c-1.5 1.5-2 4-2 4s2.5-.5 4-2"/>
+              <path d="M12 15l-3-3a14 14 0 0 1 8-8 14 14 0 0 1-5 11z"/>
+              <circle cx="15" cy="9" r="1"/>
+            </svg>
+          </div>
+          <div>
+            <div class="org-name">Uzcosmos</div>
+            <div class="org-role">Team Member</div>
+          </div>
         </div>
-        <p class="card-text">
-          Verified results in mathematics, physics, and English proficiency tailored for international engineering admissions.
-        </p>
-      </div>
-    </section>
 
-    <section id="honors" class="tab-content">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">NASA Space Apps Challenge</span>
-          <span class="card-tag">Winner</span>
+        <div class="org-card">
+          <div class="logo-box" style="font-size:9px;font-weight:800;">UVA</div>
+          <div>
+            <div class="org-name">UVA</div>
+            <div class="org-role">Team Member</div>
+          </div>
         </div>
-        <p class="card-text">Awarded winner status in the international space and science hackathon focused on solving real-world engineering challenges.</p>
-      </div>
 
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">CSCA Excellence</span>
-          <span class="card-tag">STEM</span>
+        <div class="org-card">
+          <div class="logo-box" style="font-size:9px;font-weight:800;">CAU</div>
+          <div>
+            <div class="org-name">CAU University</div>
+            <div class="org-role">Team Member</div>
+          </div>
         </div>
-        <p class="card-text">High academic performance in core engineering subjects: 95 in Mathematics and 90 in Physics.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">Interactive 3D & Web Design</span>
-          <span class="card-tag">Projects</span>
-        </div>
-        <p class="card-text">Building interactive 3D web experiences and custom minimalist archive-style graphic apparel prints.</p>
       </div>
     </section>
 
-    <button class="cta-btn" id="contactBtn">Contact @Ss99sxs</button>
+    <!-- LANGUAGES -->
+    <section class="section reveal">
+      <div class="section-label">Languages</div>
+      <div class="chips">
+        <div class="chip">English <span>C1 / 7.5</span></div>
+        <div class="chip">Korean <span>B1 / TOPIK 3</span></div>
+        <div class="chip">Russian <span>Fluent</span></div>
+        <div class="chip">Uzbek <span>Native</span></div>
+      </div>
+    </section>
+
+    <button class="cta-btn reveal" id="contactBtn">Contact @Ss99sxs</button>
+    <footer>© 2026 Said Bobomurodov</footer>
   </div>
 
   <script>
     const tg = window.Telegram.WebApp;
     tg.ready();
     tg.expand();
-    tg.setHeaderColor('#0a0a0a');
-    tg.setBackgroundColor('#0a0a0a');
+    tg.setHeaderColor('#000000');
+    tg.setBackgroundColor('#000000');
 
-    const buttons = document.querySelectorAll('.tab-btn');
-    const contents = document.querySelectorAll('.tab-content');
-
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-        buttons.forEach(b => b.classList.remove('active'));
-        contents.forEach(c => c.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
       });
-    });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
     document.getElementById('contactBtn').addEventListener('click', () => {
       if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
