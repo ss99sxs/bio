@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Said Bobomurodov — Academic & Engineering Profile</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #262626;
+      --text: #f5f5f5;
+      --muted: #8a8a8a;
+      --accent: #ff5a1f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px 16px 40px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 16px 0 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #000;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-box.highlight {
+      border-color: var(--accent);
+      grid-column: span 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .card-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--accent);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .card-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: #1f1f1f;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .cta-btn {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">Tashkent, UZ • Class of 2027</div>
+      <h1>Said<br>Bobomurodov</h1>
+      <p class="subtitle">Prospective Engineering Student • Global Applicant</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="overview">Overview</button>
+      <button class="tab-btn" data-tab="scores">Scores</button>
+      <button class="tab-btn" data-tab="honors">Honors</button>
+    </div>
+
+    <section id="overview" class="tab-content active">
+      <div class="stats-grid">
+        <div class="stat-box highlight">
+          <div>
+            <div class="stat-label" style="margin-top:0; color:#f5f5f5;">NASA Space Apps Challenge</div>
+            <div class="card-text">Global Hackathon Winner</div>
+          </div>
+          <div class="stat-value" style="font-size:18px;">WINNER</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">7.5</div>
+          <div class="stat-label">IELTS Academic</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">1210</div>
+          <div class="stat-label">Digital SAT</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">About Me</span>
+          <span class="card-tag">Bio</span>
+        </div>
+        <p class="card-text">
+          11th-grade student from Tashkent focused on STEM, engineering, and international competitions. Preparing for undergraduate engineering studies abroad, combining strong math & physics foundations with creative web and design projects.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Languages</span>
+          <span class="card-tag">Proficiency</span>
+        </div>
+        <div class="chips">
+          <span class="chip">English — C1 (IELTS 7.5)</span>
+          <span class="chip">Korean — B1</span>
+          <span class="chip">Russian — Fluent</span>
+          <span class="chip">Uzbek — Native</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="scores" class="tab-content">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value">95</div>
+          <div class="stat-label">CSCA Math</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">90</div>
+          <div class="stat-label">CSCA Physics</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">7.5</div>
+          <div class="stat-label">IELTS Academic</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">1210</div>
+          <div class="stat-label">Digital SAT</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Standardized Testing</span>
+          <span class="card-tag">2026</span>
+        </div>
+        <p class="card-text">
+          Verified results in mathematics, physics, and English proficiency tailored for international engineering admissions.
+        </p>
+      </div>
+    </section>
+
+    <section id="honors" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">NASA Space Apps Challenge</span>
+          <span class="card-tag">Winner</span>
+        </div>
+        <p class="card-text">Awarded winner status in the international space and science hackathon focused on solving real-world engineering challenges.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">CSCA Excellence</span>
+          <span class="card-tag">STEM</span>
+        </div>
+        <p class="card-text">High academic performance in core engineering subjects: 95 in Mathematics and 90 in Physics.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Interactive 3D & Web Design</span>
+          <span class="card-tag">Projects</span>
+        </div>
+        <p class="card-text">Building interactive 3D web experiences and custom minimalist archive-style graphic apparel prints.</p>
+      </div>
+    </section>
+
+    <button class="cta-btn" id="contactBtn">Contact @Ss99sxs</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor('#0a0a0a');
+    tg.setBackgroundColor('#0a0a0a');
+
+    const buttons = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+        buttons.forEach(b => b.classList.remove('active'));
+        contents.forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    document.getElementById('contactBtn').addEventListener('click', () => {
+      if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+      tg.openTelegramLink('https://t.me/Ss99sxs');
+    });
+  </script>
+</body>
+</html>
